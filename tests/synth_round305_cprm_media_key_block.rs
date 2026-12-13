@@ -257,8 +257,12 @@ fn auth_mode_pack0_first_16_bytes_are_cmac_of_mkb_hash() {
     let expected_mac = aes_128_cmac(&bus_key, &mkb_hash);
     assert_eq!(&parsed.pack_data[..16], &expected_mac);
     // Bytes 16.. are the verbatim fixture body (0x86 ^ index).
-    for i in 16..CPRM_MKB_PACK_LEN {
-        assert_eq!(parsed.pack_data[i], 0x86u8 ^ (i as u8), "byte {i}");
+    for (i, &byte) in parsed.pack_data[..CPRM_MKB_PACK_LEN]
+        .iter()
+        .enumerate()
+        .skip(16)
+    {
+        assert_eq!(byte, 0x86u8 ^ (i as u8), "byte {i}");
     }
 }
 
