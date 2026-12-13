@@ -62,15 +62,15 @@
 //! 2. `C_d = [SHA-1(Hash_Unit)]_lsb_64` for each selected Hash Unit
 //!    (`cht::hash_value_of_unit`).
 //! 3. `CHT_d = [SHA-1(CHT)]_lsb_64` for each Content Hash Table read off
-//!    the disc ([`Self::content_hash_table_digest`]).
+//!    the disc ([`ContentCertificate::content_hash_table_digest`]).
 //! 4. The recomputed `CHT_d` values match the per-layer digests stored
-//!    in the certificate ([`Self::verify_content_hash_table_digest`]).
+//!    in the certificate ([`ContentCertificate::verify_content_hash_table_digest`]).
 //! 5. `AACS_Verify(AACS_CC_pub, Signature_Data, CC)` over the
 //!    certificate bytes up to but excluding the 40-byte signature
-//!    ([`Self::verify_signature`]).
+//!    ([`ContentCertificate::verify_signature`]).
 //! 6. `C_ur = SHA-1(Usage_Rules)` matches the usage-rules hash carried
-//!    in the certificate ([`Self::hash_value_of_mc_manifest_file`] /
-//!    [`Self::hash_value_of_cps_unit_usage_files`] depending on which
+//!    in the certificate ([`BdFormatSpecificSection::hash_value_of_mc_manifest_file`] /
+//!    [`BdFormatSpecificSection::hash_value_of_cps_unit_usage_files`] depending on which
 //!    usage-rules artefact the format specifies; the BD spec uses the
 //!    MC Manifest File and the per-CPS-Unit Usage Files).
 //!

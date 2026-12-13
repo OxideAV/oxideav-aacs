@@ -177,7 +177,7 @@ pub struct Mkb {
     /// Parsed Host Revocation List entries (record type `0x21`).
     /// Empty if no HRL is present. Cumulative across all signature
     /// blocks; per-block detail (including signatures) is in
-    /// [`host_revocation_blocks`].
+    /// `host_revocation_blocks`.
     pub host_revocation_list: Vec<RevocationEntry>,
     /// Parsed Host Revocation List signature blocks per Common spec
     /// §3.2.5.1.2 Table 3-3 — one entry per signature block, each
@@ -188,7 +188,7 @@ pub struct Mkb {
     pub drive_revocation_list: Vec<RevocationEntry>,
     /// Parsed Drive Revocation List signature blocks per Common spec
     /// §3.2.5.1.3 Table 3-5 — same shape as
-    /// [`host_revocation_blocks`].
+    /// `host_revocation_blocks`.
     pub drive_revocation_blocks: Vec<RevocationSignatureBlock>,
     /// The 16-byte ciphertext `V_d` from the Verify Media Key Record
     /// (record type `0x81`), if present.
@@ -199,7 +199,7 @@ pub struct Mkb {
     /// (type `0x07`), if present.
     pub subdiff_index: Option<SubsetDiffIndex>,
     /// Media Key Data Record entries (type `0x05`), 16 bytes each,
-    /// one-for-one with [`explicit_subdiff`].
+    /// one-for-one with `explicit_subdiff`.
     pub media_key_data: Vec<[u8; 16]>,
     /// Media Key Variant Data Record entries (type `0x0C`), 16 bytes
     /// each — only present in Type-10 MKBs.
@@ -254,7 +254,7 @@ pub struct VariantNumberRecord {
 impl Mkb {
     /// Parse an MKB byte stream per Common spec §3.2.5. Records are
     /// processed in order; unknown record types are preserved in
-    /// [`unknown_records`].
+    /// `unknown_records`.
     pub fn parse(bytes: &[u8]) -> Result<Self, AacsError> {
         let mut out = Mkb::default();
         let mut saw_type_record_first = false;

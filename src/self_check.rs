@@ -8,7 +8,7 @@
 //! off-by-one in the scalar reduction, a regression in the Jacobian
 //! mixed-addition formulae — without the per-module unit tests catching
 //! it (those tests only run under `cargo test`; downstream consumers like
-//! [`oxideav-bluray`] never see them).
+//! `oxideav-bluray` never see them).
 //!
 //! This module exposes **runtime-callable** self-check entry points that
 //! a consumer (or an integration test fixture) can invoke before issuing

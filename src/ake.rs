@@ -508,7 +508,7 @@ pub const AACS_LA_PUB_Y: [u8; 20] = [
 /// Construct the AACS LA root public key as an on-curve secp160r1
 /// [`Point`]. Panics only if the spec constants drift away from the
 /// curve (which would be a build-time error caught by the test
-/// [`tests::aacs_la_pub_is_on_curve`]).
+/// `tests::aacs_la_pub_is_on_curve`).
 pub fn aacs_la_pub_point() -> Point {
     Point::from_coords(&AACS_LA_PUB_X, &AACS_LA_PUB_Y)
         .expect("AACS_LA_PUB constants must lie on secp160r1")
