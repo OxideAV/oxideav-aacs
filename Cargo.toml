@@ -33,7 +33,7 @@ test-util = []
 [dependencies]
 # Optional under the `registry` feature so consumers can use the parsers
 # and crypto primitives without pulling the framework dependency tree.
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 
 # RustCrypto pure-Rust AES-128 (ECB block primitive). AACS-CBC is built
 # on top of `BlockCipherEncrypt`/`BlockCipherDecrypt` directly — we do not pull
